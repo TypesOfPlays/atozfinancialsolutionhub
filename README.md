@@ -23,6 +23,42 @@ Then open http://localhost:3210.
 **Do not run `npm run build` while the dev server is running.** They share
 `.next/` and the build will corrupt the running dev server. Stop dev first.
 
+## Deploying to GitHub Pages
+
+The repo has a workflow at `.github/workflows/deploy.yml` that builds and
+publishes on every push to `main`.
+
+**One manual step is required first, once:**
+
+> GitHub repo → **Settings** → **Pages** → *Build and deployment* →
+> **Source: GitHub Actions**
+
+The workflow cannot do this itself — the default workflow token is refused with
+`Resource not accessible by integration` when it tries to create the Pages site.
+After flipping that switch, re-run the failed workflow (Actions tab → latest run
+→ *Re-run all jobs*) and the site publishes to:
+
+    https://typesofplays.github.io/atozfinancialsolutionhub/
+
+### Using the real domain instead
+
+The build is base-path aware. To serve from `atozfinancialsolutionhub.com`:
+
+1. In `.github/workflows/deploy.yml`, set `NEXT_PUBLIC_BASE_PATH: ""` and
+   `NEXT_PUBLIC_SITE_URL: https://www.atozfinancialsolutionhub.com`.
+2. Add a file `public/CNAME` containing `www.atozfinancialsolutionhub.com`.
+3. Point the domain's DNS at GitHub Pages, and set the custom domain under
+   Settings → Pages.
+
+Every asset URL goes through `asset()` in `lib/site.ts`, so both modes work
+without touching any component.
+
+### Email key in CI
+
+The email fallback needs `NEXT_PUBLIC_WEB3FORMS_KEY`. Add it as a repository
+secret named `WEB3FORMS_KEY` (Settings → Secrets and variables → Actions); the
+workflow already reads it. Without it, forms still work via WhatsApp.
+
 ## Building for the client
 
 ```bash
