@@ -150,8 +150,16 @@ h4 {
 }
 
 .display-xl {
-  font-size: clamp(2.75rem, 8.2vw, 6rem);
-  line-height: 0.88;
+  font-size: clamp(2.75rem, 8.6vw, 6.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+/* The service titles carry the page now, so they get the biggest voice. */
+.display-hero {
+  font-size: clamp(3.25rem, 12vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
 }
 
 .display-lg {
@@ -210,6 +218,28 @@ h4 {
 .num {
   font-variant-numeric: tabular-nums lining-nums;
   font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* ------------------------------------------------------- the light ground
+   The page alternates ink and paper so it has rhythm instead of one long dark
+   field. A paper band re-points the same tokens rather than restyling every
+   child, so any component dropped inside it simply works. */
+
+.on-paper {
+  background: var(--paper);
+  --ink: #f2eee7;
+  --ink-deep: #f2eee7;
+  --ink-raised: #e7e2d9;
+  --text: #14140f;
+  --text-muted: #4a443c; /* 8.3:1 on paper */
+  --text-faint: #6f675d;
+  --ember: #1c7a55; /* 4.6:1 on paper — the jade, darkened to hold up */
+  --ember-deep: #14563c;
+  --ember-wash: rgba(28, 122, 85, 0.08);
+  --rule: rgba(20, 20, 15, 0.22);
+  --rule-strong: rgba(20, 20, 15, 0.42);
+  --rule-faint: rgba(20, 20, 15, 0.12);
+  color: var(--text);
 }
 
 /* ---------------------------------------------------------------- layout */

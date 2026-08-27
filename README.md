@@ -23,7 +23,40 @@ Then open http://localhost:3210.
 **Do not run `npm run build` while the dev server is running.** They share
 `.next/` and the build will corrupt the running dev server. Stop dev first.
 
-## Deploying to GitHub Pages
+## Deploying to Netlify (recommended — this is what powers the editor)
+
+Netlify is the primary host because it provides the login the content editor
+needs. GitHub Pages cannot: it is static-only, with nowhere for an admin panel
+to save anything.
+
+1. Netlify → **Add new site → Import an existing project** → pick this repo.
+   Build command and publish directory are already set in `netlify.toml`.
+2. Netlify → **Site configuration → Identity → Enable Identity**.
+3. Under Identity → **Registration**, set it to **Invite only**.
+4. Under Identity → **Services → Git Gateway**, click **Enable Git Gateway**.
+   This is what lets her save without a GitHub account.
+5. Identity → **Invite users** → invite Santwana's email. She accepts the email,
+   sets a password, and that is her login.
+6. Add the enquiry-form key under **Environment variables** as
+   `NEXT_PUBLIC_WEB3FORMS_KEY`.
+
+### How she edits the site
+
+She goes to **yoursite.com/admin/**, logs in, and gets a visual editor.
+
+- **Photos & Videos** — add, reorder or delete items. For a photo she uploads an
+  image. For a video she pastes a normal YouTube or Vimeo link from the address
+  bar; nothing needs converting.
+- Hitting **Publish** commits to the repo and the site rebuilds in about a
+  minute. No code, no GitHub, no deploys to run.
+- **The gallery section disappears entirely when she empties the list**, so the
+  site never shows an empty placeholder.
+
+Ask her to keep uploads under about 1 MB — the editor shows that hint, but it
+cannot enforce it, and large photos are the easiest way to make the site slow on
+mobile data.
+
+## Deploying to GitHub Pages (alternative, no editor)
 
 The repo has a workflow at `.github/workflows/deploy.yml` that builds and
 publishes on every push to `main`.

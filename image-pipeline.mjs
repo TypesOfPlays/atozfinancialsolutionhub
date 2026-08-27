@@ -144,3 +144,62 @@ async function buildLogo() {
 }
 
 await buildLogo();
+
+/* ---------------------------------------------------------------- stock
+ * One licensed photograph per service, from Unsplash (Unsplash Licence:
+ * free for commercial use, no attribution required). Originals live in
+ * source-images/stock and are not published.
+ *
+ * They are graded hard — desaturated, contrast lifted, slightly cooled — so
+ * three photographs from three different photographers read as one body of
+ * work on the ink ground and never compete with the jade accent.
+ *
+ * Nothing here carries country-specific paperwork: an earlier tax frame was a
+ * US IRS form, which would have been wrong on an Indian site.
+ */
+const STOCK = {
+  "service-investments": {
+    // A rising candlestick chart. Deliberately a rising one: the same search
+    // returns as many falling charts, and a declining market is the wrong
+    // thing to put on an investments page.
+    file: "inv-c.jpg",
+    crop: { left: 0, top: 0, width: 1400, height: 933 },
+  },
+  "service-insurance": {
+    file: "ins-a.jpg",
+    crop: { left: 0, top: 420, width: 1400, height: 1180 },
+  },
+  "service-tax": {
+    // A calculator on handwritten ledger columns: reads as filing and
+    // calculation without any country-specific form text, and it is
+    // object-led like the other two so the set holds together.
+    file: "tax-d.jpg",
+    crop: { left: 0, top: 140, width: 1400, height: 1620 },
+  },
+};
+
+async function buildStock() {
+  for (const [name, spec] of Object.entries(STOCK)) {
+    const src = `${SRC}/stock/${spec.file}`;
+    if (!existsSync(src)) {
+      console.warn(`  skip ${name} — missing ${src}`);
+      continue;
+    }
+    for (const w of [720, 1200]) {
+      const suffix = w === 1200 ? "" : `@${w}`;
+      await sharp(src)
+        .extract(spec.crop)
+        .resize({ width: w, withoutEnlargement: true })
+        .greyscale()
+        .linear(1.18, -18)
+        // A cool jade-leaning cast, so the photographs belong to the palette.
+        .tint({ r: 196, g: 224, b: 212 })
+        .modulate({ brightness: 0.94 })
+        .webp({ quality: 80, effort: 6 })
+        .toFile(`${OUT}/${name}${suffix}.webp`);
+      console.log(`  ${OUT}/${name}${suffix}.webp`);
+    }
+  }
+}
+
+await buildStock();

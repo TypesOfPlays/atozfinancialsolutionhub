@@ -9,6 +9,7 @@ import {
   person,
   steps,
   partners,
+  reasons,
   whatsappLink,
   DEFAULT_WA_MESSAGE,
   asset,
@@ -159,6 +160,26 @@ export default function AboutPage() {
       </section>
 
       <section className="band band-rule">
+        <div className="shell">
+          <div className="band-head">
+            <h2 className="display-md reveal">Why families stay</h2>
+          </div>
+          <div className={h.reasons} style={{ marginTop: 0 }}>
+            {reasons.map((r, i) => (
+              <div
+                className={`${h.reasonRow} reveal`}
+                key={r.title}
+                style={{ ["--d" as string]: `${i * 70}ms` }}
+              >
+                <h3 className={h.reasonTitle}>{r.title}</h3>
+                <p className={h.reasonBody}>{r.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
         <div className="shell">
           <div className="band-head">
             <h2 className="display-md reveal">What we work to</h2>

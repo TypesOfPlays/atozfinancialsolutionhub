@@ -3,6 +3,7 @@ import a from "../about/about.module.css";
 import h from "../home.module.css";
 import EnquiryForm from "@/components/EnquiryForm";
 import Marquee from "@/components/Marquee";
+import FaqList from "@/components/FaqList";
 import { WhatsApp, Phone } from "@/components/Icons";
 import {
   brand,
@@ -99,6 +100,22 @@ export default function ContactPage() {
       <Marquee
         words={["Free First Consultation", "Reply Within 24 Hours", brand.city]}
       />
+
+      <section className="band band-rule">
+        <div className="shell">
+          <div className="band-head">
+            <h2 className="display-lg">
+              <span className="linemask">
+                <span>Questions</span>
+              </span>
+              <span className="linemask">
+                <span style={{ ["--d" as string]: "90ms" }}>people ask</span>
+              </span>
+            </h2>
+          </div>
+          <FaqList />
+        </div>
+      </section>
 
       <section className="band">
         <div className="shell">

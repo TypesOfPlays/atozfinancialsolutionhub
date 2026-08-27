@@ -1,0 +1,72 @@
+# Decap CMS — the editor Santwana logs into at /admin/
+#
+# backend: git-gateway means Netlify handles the login and commits on her
+# behalf, so she never sees GitHub. Invite her under Netlify > Identity.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: 'Update {{collection}} from the website editor'
+    uploadMedia: 'Add image {{path}}'
+    deleteMedia: 'Remove image {{path}}'
+
+# Where uploaded photos are stored, and the URL they are served from.
+media_folder: public/img/gallery
+public_folder: /img/gallery
+
+publish_mode: simple
+site_url: https://atozfinancialsolutionhub.netlify.app
+
+collections:
+  - name: gallery
+    label: Photos & Videos
+    files:
+      - name: gallery
+        label: Gallery
+        file: content/gallery.json
+        description: >-
+          Photos and video clips shown on the home page. Leave the list empty
+          and the whole section disappears from the site automatically.
+        fields:
+          - { name: heading, label: Section heading, widget: string }
+          - {
+              name: standfirst,
+              label: Short line under the heading,
+              widget: text,
+              required: false,
+            }
+          - name: items
+            label: Items
+            label_singular: Item
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - name: kind
+                label: Type
+                widget: select
+                default: photo
+                options:
+                  - { label: Photo, value: photo }
+                  - { label: Video, value: video }
+              - { name: title, label: Title, widget: string }
+              - {
+                  name: caption,
+                  label: Caption,
+                  widget: text,
+                  required: false,
+                }
+              - name: image
+                label: Photo
+                widget: image
+                required: false
+                hint: >-
+                  Required for a Photo. For a Video this is the cover frame —
+                  optional for YouTube, which supplies its own. Please keep
+                  files under about 1 MB so the site stays fast on mobile data.
+              - name: videoUrl
+                label: Video link
+                widget: string
+                required: false
+                hint: >-
+                  Paste the normal YouTube or Vimeo link from the address bar.
+                  Only needed when Type is Video.

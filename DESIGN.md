@@ -5,9 +5,14 @@ disagree, the code is right and this file is stale.
 
 ## The idea
 
-**A to Z Financial Solution Hub** told as a **chaptered dossier**, not a services
-catalogue. The firm leads; its founder, Santwana Mohapatra, is the evidence
-rather than the brand. It refuses the Indian financial-advisor default — stock
+**A to Z Financial Solution Hub**, told in as few screens as possible. The firm
+leads; its founder, Santwana Mohapatra, is the evidence rather than the brand.
+
+The home page was originally a long chaptered dossier (~12 screens). The client
+reported that nobody scrolls it, so it is now **hero → three services → one
+action**, about half the length, with the booking form on the page rather than a
+click away. Nothing was deleted: the FAQ moved to Contact, the four-step process
+and the differentiators moved to About, and the SIP curve lives on Investments. It refuses the Indian financial-advisor default — stock
 handshake photography, blue gradient tiles, three icon cards, a counter strip —
 and equally refuses the sterile fintech grid.
 
@@ -59,6 +64,17 @@ numerals, and the value curve.
 - Display caps at `6rem`. Body measure capped at `68ch`, leads at `58ch`.
 - `.num` applies tabular lining figures to every phone number, rupee amount and
   axis tick.
+
+## The service blocks
+
+The three services carry the home page. Each is one near-full-screen block with
+a full-bleed photograph on one side and the title at the largest size on the
+page on the other. Side and ground **alternate** — ink, paper, ink — which is
+what stops three consecutive blocks reading as a list.
+
+Each block choreographs on entry rather than fading: the photograph is wiped
+open from its outer edge, a rule draws under the numeral, and the type rises in
+a five-step stagger. Image and words arrive on separate timings.
 
 ## Structure
 
@@ -113,10 +129,29 @@ only** — the logo's own "A to Z" lettering would duplicate the site's wordmark
 its grey subtitle is illegible on ink. The mark appears in the header lockup, the
 footer, the boot sequence, and as the favicon (`app/icon.png`, composited on ink).
 
+## The gallery
+
+`content/gallery.json` drives an optional media section that Santwana edits
+herself. Video is never uploaded — she pastes a YouTube or Vimeo link and
+`lib/video.ts` parses every URL shape those sites hand out. Nothing loads from
+a video host until a visitor clicks: the tile shows a poster frame and only
+then swaps in the iframe.
+
+**When the list is empty the entire section renders nothing** — the site never
+shows a hollow "coming soon" block.
+
 ## Imagery
 
-Photographs are cut from the client's promotional posters; the posters'
-navy-and-gold artwork is discarded. Sources live in `source-images/` and never
+Two kinds. The portraits are cut from the client's promotional posters, whose
+navy-and-gold artwork is discarded. The three service photographs are licensed
+stock (Unsplash Licence), graded hard — greyscale, contrast lifted, cooled —
+so three photographs by three photographers read as one body of work and never
+compete with the jade.
+
+Stock was chosen on judgement, not just relevance: no downward-trending charts
+on an investments page, no crypto screens for a mutual-fund practice, and no
+country-specific paperwork, since a US tax form on an Indian site is a lie a
+sharp visitor would catch. Sources live in `source-images/` and never
 ship. `image-pipeline.mjs` produces WebP at two widths into `public/img/`.
 
 Photographs are never framed. They are **dissolved into the ground** — the hero

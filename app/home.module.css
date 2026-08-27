@@ -1,35 +1,4 @@
-/* ============================================================ CHAPTER I
-   Her. Statement left, the full-length photograph as a tall right column. */
-
-.her {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(2.5rem, 6vw, 6rem);
-  align-items: start;
-}
-
-@media (max-width: 980px) {
-  .her {
-    grid-template-columns: 1fr;
-  }
-}
-
-.herStatement {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: -0.032em;
-  font-size: clamp(1.875rem, 4.6vw, 3.5rem);
-  line-height: 0.96;
-  color: var(--text);
-  margin: 0 0 clamp(2rem, 4vw, 3rem);
-  max-width: 20ch;
-}
-
-.herStatement em {
-  font-style: normal;
-  color: var(--ember);
-}
+/* Shared by the About page: the founder's credential chips. */
 
 .credentials {
   display: flex;
@@ -48,40 +17,6 @@
   color: var(--text-muted);
   border: 1px solid var(--rule);
   padding: 0.55rem 0.9rem;
-}
-
-.herParallax {
-  position: relative;
-}
-
-@media (min-width: 981px) {
-  /* Lifted so the column overlaps the band above and reads as a separate
-     plane travelling at its own speed. */
-  .herParallax {
-    margin-top: -4.5rem;
-  }
-}
-
-.herFigure {
-  position: relative;
-  margin: 0;
-}
-
-.herImg {
-  width: 100%;
-  height: auto;
-  filter: contrast(1.12) saturate(0.92) brightness(1.04);
-  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 99%);
-  mask-image: linear-gradient(to bottom, #000 58%, transparent 99%);
-}
-
-.herCaption {
-  margin: 1.1rem 0 0;
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  line-height: 1.6;
 }
 
 /* ----------------------------------------------------------- reasons */
@@ -126,237 +61,8 @@
   max-width: 58ch;
 }
 
-/* =========================================================== CHAPTER II
-   The practice. Three enormous ruled rows — never cards. */
-
-.practice {
-  border-top: 1px solid var(--rule);
-}
-
-/* Each service is a full plate that sticks under the header while the next
-   one slides up over it. Opaque ground is what makes the stack read. */
-.service {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding-block: clamp(2.25rem, 5vw, 4rem);
-  position: sticky;
-  background: var(--ink);
-  min-height: min(52vh, 430px);
-  overflow: hidden;
-  z-index: 1;
-}
-
-.service:nth-child(1) {
-  top: 84px;
-}
-.service:nth-child(2) {
-  top: 98px;
-  z-index: 2;
-}
-.service:nth-child(3) {
-  top: 112px;
-  z-index: 3;
-}
-
-@media (max-width: 900px) {
-  .service {
-    min-height: min(46vh, 360px);
-  }
-  .service:nth-child(1) {
-    top: 68px;
-  }
-  .service:nth-child(2) {
-    top: 80px;
-  }
-  .service:nth-child(3) {
-    top: 92px;
-  }
-}
-
-/* The outgoing plate recedes as the next covers it. Progressive: without
-   scroll-driven animation support the stack still works, just without the dim. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .service {
-      animation: plateRecede linear both;
-      animation-timeline: view();
-      animation-range: exit -10% exit 70%;
-    }
-  }
-}
-
-@keyframes plateRecede {
-  to {
-    filter: brightness(0.55);
-    transform: scale(0.975);
-  }
-}
-
-/* A stacked plate must not sit flush against the one above it. */
-.service::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: var(--rule-strong);
-  opacity: 0.5;
-}
-
-/* The ember wash sweeps in from the left on hover. */
-.service::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    var(--ember-wash),
-    transparent 62%
-  );
-  opacity: 0;
-  transition: opacity 0.6s var(--ease);
-  pointer-events: none;
-}
-
-.service:hover::before,
-.service:focus-visible::before {
-  opacity: 1;
-}
-
-.serviceTop {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  width: 100%;
-}
-
-.serviceNum {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  color: var(--text-muted);
-  padding-top: 0.95rem;
-  width: 3ch;
-  flex-shrink: 0;
-  transition: color 0.5s var(--ease);
-}
-
-.service:hover .serviceNum {
-  color: var(--ember);
-}
-
-.serviceMain {
-  flex: 1;
-  min-width: 0;
-}
-
-.serviceTitle {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
-  font-size: clamp(2rem, 6vw, 4.25rem);
-  line-height: 0.92;
-  color: var(--text);
-  margin: 0;
-  transition: color 0.5s var(--ease), transform 0.6s var(--ease);
-}
-
-.service:hover .serviceTitle {
-  color: var(--ember);
-  transform: translateX(clamp(4px, 1vw, 14px));
-}
-
-.serviceStand {
-  margin: 1.1rem 0 0;
-  color: var(--text-muted);
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  max-width: 62ch;
-}
-
-.serviceItems {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.15rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.35rem 0 0;
-}
-
-.serviceItem {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.serviceGo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text);
-  transition: gap 0.45s var(--ease), color 0.45s var(--ease);
-}
-
-.service:hover .serviceGo {
-  gap: 1.1rem;
-  color: var(--ember);
-}
-
-/* ---------------------------------------------------------- partners */
-
-.partners {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
-}
-
-.partnersLabel {
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  margin: 0;
-}
-
-.partnerName {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
-  font-size: clamp(0.9375rem, 1.5vw, 1.125rem);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* ========================================================== CHAPTER IV
    The check-up and the process. */
-
-.checkup {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2.5rem, 6vw, 5.5rem);
-  align-items: start;
-}
-
-@media (max-width: 980px) {
-  .checkup {
-    grid-template-columns: 1fr;
-  }
-}
 
 .process {
   margin-top: clamp(3.5rem, 7vw, 6rem);
@@ -515,4 +221,55 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ember);
+}
+
+/* ================================================================== CLOSE
+   The last screen: one action on the left, the proof beside it. */
+
+.close {
+  border-top: 1px solid var(--rule-faint);
+  /* The footer sits directly beneath, so this band does not need its full
+     bottom rhythm as well. */
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.closeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .closeGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.closeLead {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.closeActions {
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+}
+
+.closeProof {
+  padding-top: 0.5rem;
+}
+
+.closeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
+
+
+
+.closeForm {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(2.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule-faint);
+  max-width: 46rem;
 }

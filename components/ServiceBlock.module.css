@@ -1,0 +1,244 @@
+/* One service, one screen. Full-bleed photograph on one side, the title at the
+   largest size on the page on the other. Blocks alternate side and ground so
+   the page has rhythm and each one reads as a single confident unit. */
+
+.block {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  min-height: min(80svh, 720px);
+  border-top: 1px solid var(--rule-faint);
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .block {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}
+
+/* ------------------------------------------------------------- the image */
+
+.figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  min-height: min(80svh, 720px);
+}
+
+@media (max-width: 900px) {
+  .figure {
+    min-height: 58svh;
+    order: -1;
+  }
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Slow drift once revealed — the photograph is never quite still. */
+  transform: scale(1.14);
+  transition: transform 2.4s var(--ease);
+  will-change: transform;
+}
+
+.in .img {
+  transform: scale(1.02);
+}
+
+/* The wipe: the frame opens from its own edge rather than fading in. */
+.figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--ink);
+  transform-origin: right center;
+  transition: transform 1.15s var(--ease);
+}
+
+.in .figure::before {
+  transform: scaleX(0);
+}
+
+.flip .figure::before {
+  transform-origin: left center;
+}
+
+/* Where the photograph meets the type, it dissolves into the ground. */
+.figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to left,
+    transparent 62%,
+    color-mix(in srgb, var(--ink) 78%, transparent) 92%,
+    var(--ink) 100%
+  );
+}
+
+.flip .figure::after {
+  background: linear-gradient(
+    to right,
+    transparent 62%,
+    color-mix(in srgb, var(--ink) 78%, transparent) 92%,
+    var(--ink) 100%
+  );
+}
+
+@media (max-width: 900px) {
+  .figure::after {
+    background: linear-gradient(to top, var(--ink) 2%, transparent 42%);
+  }
+}
+
+/* -------------------------------------------------------------- the type */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.25rem, 5vw, 5rem);
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 900px) {
+  .body {
+    padding-top: clamp(2rem, 7vw, 3rem);
+    padding-bottom: clamp(2.5rem, 8vw, 3.5rem);
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.rule {
+  height: 1px;
+  width: clamp(24px, 5vw, 64px);
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s var(--ease) 0.35s;
+}
+
+.in .rule {
+  transform: scaleX(1);
+}
+
+.numeral {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  font-size: clamp(2.75rem, 7.4vw, 6.5rem);
+  line-height: 0.84;
+  color: var(--text);
+  margin: 0;
+}
+
+.hook {
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  font-size: clamp(1.0625rem, 1.7vw, 1.4375rem);
+  line-height: 1.5;
+  color: var(--text);
+  max-width: 30ch;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  list-style: none;
+  padding: 0;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+}
+
+.item {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  align-self: flex-start;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text);
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--rule-strong);
+  transition:
+    gap 0.45s var(--ease),
+    color 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+}
+
+.go:hover,
+.go:focus-visible {
+  gap: 1.2rem;
+  color: var(--ember);
+  border-color: var(--ember);
+}
+
+/* Staggered entrance for the type, choreographed against the wipe. */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.in .stagger > * {
+  opacity: 1;
+  transform: none;
+}
+
+.in .stagger > *:nth-child(1) { transition-delay: 0.18s; }
+.in .stagger > *:nth-child(2) { transition-delay: 0.28s; }
+.in .stagger > *:nth-child(3) { transition-delay: 0.38s; }
+.in .stagger > *:nth-child(4) { transition-delay: 0.46s; }
+.in .stagger > *:nth-child(5) { transition-delay: 0.54s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .img,
+  .figure::before,
+  .rule,
+  .stagger > * {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+  .figure::before {
+    display: none;
+  }
+}
