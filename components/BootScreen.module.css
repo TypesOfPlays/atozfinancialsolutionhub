@@ -1,0 +1,117 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--ink);
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  transform: translateY(0);
+  transition: transform 0.9s var(--ease);
+  will-change: transform;
+}
+
+/* The curtain lift. */
+.lifting {
+  transform: translateY(-101%);
+}
+
+.done {
+  display: none;
+}
+
+/* Never show the boot screen to a returning visitor, a reduced-motion
+   visitor, or anyone without JavaScript. */
+:global(html[data-boot="skip"]) .boot {
+  display: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+  max-width: 100%;
+}
+
+.logo {
+  width: clamp(84px, 16vw, 132px);
+  height: auto;
+  margin-bottom: 0.4rem;
+  opacity: 0;
+  transform: translateY(14px) scale(0.94);
+  animation: logoIn 0.85s var(--ease) forwards;
+}
+
+@keyframes logoIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.name {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+  font-size: clamp(1.0625rem, 4.4vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: 0.2em;
+  color: var(--text);
+  margin: 0;
+  /* The trailing letter-space would otherwise push the word off-centre. */
+  text-indent: 0.2em;
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.42em);
+  animation: charIn 0.62s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.space {
+  width: 0.42em;
+  flex-shrink: 0;
+}
+
+@keyframes charIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The rule draws left to right underneath the name. */
+.rule {
+  width: min(320px, 62vw);
+  height: 1px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: ruleIn 0.75s var(--ease) forwards;
+  animation-delay: var(--rd, 500ms);
+}
+
+@keyframes ruleIn {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.role {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
+  opacity: 0;
+  animation: charIn 0.7s var(--ease) forwards;
+  animation-delay: var(--rd, 500ms);
+}
+

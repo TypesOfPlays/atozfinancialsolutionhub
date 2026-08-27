@@ -1,0 +1,160 @@
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--rule-faint);
+  border-bottom: 1px solid var(--rule-faint);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Grid */
+.grid {
+  stroke: var(--rule-faint);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The money the family actually paid in — a straight, honest line. */
+.invested {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease) 0.35s;
+}
+
+/* What compounding did with it. */
+.value {
+  fill: none;
+  stroke: var(--ember);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset 2.1s cubic-bezier(0.32, 0.9, 0.28, 1);
+}
+
+/* The gap between the two lines is the return. */
+.gap {
+  fill: var(--ember);
+  opacity: 0;
+  transition: opacity 1s var(--ease) 0.9s;
+}
+
+.drawn .invested {
+  opacity: 1;
+}
+
+.drawn .value {
+  stroke-dashoffset: 0;
+}
+
+.drawn .gap {
+  opacity: 0.13;
+}
+
+.tick {
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: var(--text-faint);
+}
+
+.marker {
+  fill: var(--ember);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease) 1.9s;
+}
+
+.drawn .marker {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invested,
+  .value,
+  .gap,
+  .marker {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------- readout */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem clamp(1.75rem, 4vw, 3.25rem);
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.itemHead {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.swatch {
+  width: 18px;
+  height: 2px;
+  background: var(--ember);
+  flex-shrink: 0;
+}
+
+.swatchDashed {
+  background: repeating-linear-gradient(
+    to right,
+    var(--text-faint) 0 4px,
+    transparent 4px 8px
+  );
+  height: 1px;
+}
+
+.amount {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.amountEmber {
+  color: var(--ember);
+}
+
+.caption {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--text-faint);
+  max-width: 62ch;
+}

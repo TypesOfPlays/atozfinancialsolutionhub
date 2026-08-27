@@ -1,0 +1,115 @@
+.list {
+  border-top: 1px solid var(--rule-faint);
+}
+
+.row {
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: none;
+  border: 0;
+  padding: clamp(1.25rem, 2.4vw, 1.85rem) 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  transition: color 0.35s var(--ease);
+}
+
+.trigger:hover {
+  color: var(--ember);
+}
+
+.q {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.25;
+  margin: 0;
+  max-width: 46ch;
+}
+
+/* A rule that becomes a cross: no icon library, no glyph. */
+.sign {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.sign::before,
+.sign::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.45s var(--ease);
+}
+
+.sign::before {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 1px;
+}
+
+.sign::after {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 15px;
+  transform: scaleY(1);
+}
+
+.open .sign::after {
+  transform: scaleY(0);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease);
+}
+
+.open .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+.a {
+  margin: 0;
+  padding-bottom: clamp(1.25rem, 2.4vw, 1.85rem);
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  max-width: 62ch;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.45s var(--ease),
+    transform 0.45s var(--ease);
+}
+
+.open .a {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .a,
+  .sign::before,
+  .sign::after {
+    transition: none;
+  }
+}

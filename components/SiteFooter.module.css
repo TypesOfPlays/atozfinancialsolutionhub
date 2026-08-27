@@ -1,0 +1,115 @@
+.footerLogo {
+  width: clamp(52px, 7vw, 74px);
+  height: auto;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.footer {
+  border-top: 1px solid var(--rule-faint);
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* The name, set enormous, as the last thing on the page. */
+.signoff {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(2.25rem, 11.5vw, 9rem);
+  line-height: 0.86;
+  color: var(--text);
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  text-decoration: none;
+  transition: color 0.6s var(--ease);
+}
+
+.signoff:hover {
+  color: var(--ember);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.colHead {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0 0 0.35rem;
+}
+
+.link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  transition: color 0.35s var(--ease);
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--ember);
+}
+
+.partnerList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.15rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.partner {
+  font-size: 0.8125rem;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+}
+
+.base {
+  border-top: 1px solid var(--rule-faint);
+  padding-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.fine {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--text-faint);
+  margin: 0;
+  max-width: 62ch;
+}

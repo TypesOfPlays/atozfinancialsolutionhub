@@ -1,0 +1,9 @@
+import type { Metadata } from "next";
+import ServicePage, { serviceMetadata } from "@/components/ServicePage";
+import { getService } from "@/lib/site";
+
+export const metadata: Metadata = serviceMetadata("insurance");
+
+export default function Page() {
+  return <ServicePage service={getService("insurance")} />;
+}

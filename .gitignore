@@ -1,0 +1,25 @@
+# dependencies / build output
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — never commit; .env.local.example is the template
+.env
+.env.*
+!.env.local.example
+
+# local tooling and review artefacts
+.impeccable/
+.claude/
+test-results/
+playwright-report/
+
+# Client source material (posters, business card, original photography).
+# Kept locally only. The site builds from the generated files in public/img,
+# which ARE committed, so nothing here is needed to build or deploy.
+source-images/
+
+.DS_Store
+Thumbs.db
