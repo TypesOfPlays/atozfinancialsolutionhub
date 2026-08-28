@@ -54,9 +54,16 @@ numerals, and the value curve.
 
 ## Type
 
-- **Display — Jost**, weight 200/300, uppercase, `letter-spacing: -0.035em`,
-  `line-height` 0.84–0.96. Every heading, every numeral, every service title.
+- **Display — Jost**, weight 200/300, uppercase, tracking down to `-0.055em`,
+  `line-height` 0.78–0.86. Every heading, every numeral, every service title.
   Chosen as the closest obtainable face to the reference's Gotham Thin.
+- **The type is the layout.** The hero runs to `8.25rem` and the service titles
+  to `8rem`, where the title is `width: max-content` and allowed to run past its
+  column into the photo gutter rather than being poured into a box.
+- **The hero headline is capped by viewport height as well as width**
+  (`min(clamp(...), 12.2vh)`). Without that cap the hero overflowed a 900px
+  laptop and pushed the figures — the only hard numbers on the page — below the
+  fold. It now fits exactly one screen from 768px upward.
 - **Body — Archivo**, 400/500/600. Body copy at `1.0625rem` / 1.72, which is
   deliberately generous for an audience that skews older on mid-range phones.
 - **One wide-tracked voice** (`.label`, chapter marks, field labels, buttons):
@@ -118,6 +125,23 @@ is ever hidden** — the site reads as a complete static document.
 9. **Parallax columns** — `Parallax` drifts a column against the scroll so it
    overlaps and outpaces its neighbour. Transform-only, rAF-throttled, disabled
    below 980px and under reduced motion.
+
+10. **Cross-document view transitions** — `@view-transition { navigation: auto }`.
+    A service title on the home page and the heading of its own page share a
+    `view-transition-name`, so one morphs into the other. Internal links are
+    real anchors (`SiteLink`) rather than client-side routes, which is what lets
+    the browser do this natively: Next 15.5.4 has no `viewTransition` flag and
+    React 19.1.1 does not export `ViewTransition`, and the hand-rolled
+    equivalent cannot reliably wait for the incoming page to render. Costs no
+    JavaScript and degrades to an ordinary page load.
+11. **Letter-by-letter titles** — each character of a service title rises out of
+    its own mask on a 42ms stagger, against the photograph's wipe.
+12. **Rolling figures** — each digit in the hero is a stacked column of 0–9
+    translated to its value. One transform per digit; nothing runs per frame.
+
+Because links are now document navigations, the opening sequence would replay on
+every click. It is suppressed for internal navigation via a session flag and
+still plays on a genuine refresh.
 
 Easing is `cubic-bezier(0.16, 1, 0.3, 1)` throughout.
 

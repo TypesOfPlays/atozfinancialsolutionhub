@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
 import s from "./SiteHeader.module.css";
 import { Menu, Close, Phone, WhatsApp, Mail } from "./Icons";
@@ -45,7 +45,7 @@ export default function SiteHeader() {
     <>
       <header className={`${s.header} ${settled ? s.settled : ""}`}>
         <div className={`shell ${s.inner}`}>
-          <Link href="/" className={s.mark} aria-label={`${brand.name}, home`}>
+          <SiteLink href="/" className={s.mark} aria-label={`${brand.name}, home`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className={s.markLogo}
@@ -59,18 +59,18 @@ export default function SiteHeader() {
               <span className={s.markName}>{brand.lineOne}</span>
               <span className={s.markRole}>{brand.lineTwo}</span>
             </span>
-          </Link>
+          </SiteLink>
 
           <nav className={s.nav} aria-label="Primary">
             {nav.map((item) => (
-              <Link
+              <SiteLink
                 key={item.href}
                 href={item.href}
                 className={`${s.navLink} ${isActive(item.href) ? s.navLinkActive : ""}`}
                 aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.label}
-              </Link>
+              </SiteLink>
             ))}
           </nav>
 
@@ -131,13 +131,13 @@ export default function SiteHeader() {
 
         <nav className={s.drawerNav} aria-label="Mobile">
           {nav.map((item) => (
-            <Link
+            <SiteLink
               key={item.href}
               href={item.href}
               className={`${s.drawerLink} ${isActive(item.href) ? s.drawerLinkActive : ""}`}
             >
               {item.label}
-            </Link>
+            </SiteLink>
           ))}
         </nav>
 

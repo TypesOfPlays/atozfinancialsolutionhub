@@ -1,0 +1,46 @@
+/* A slot-machine roll. Each digit is a column of 0–9 that slides to its own
+   value, so the whole thing is one transform per digit and nothing runs on the
+   main thread per frame. */
+
+.roll {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.digit {
+  display: inline-block;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1;
+}
+
+.column {
+  display: block;
+  transform: translateY(0);
+  transition: transform 1.5s var(--ease);
+  transition-delay: var(--d, 0ms);
+  will-change: transform;
+}
+
+.rolled .column {
+  transform: translateY(var(--to));
+}
+
+.cell {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+/* Non-numeric characters — the "+" — just sit there. */
+.static {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .column {
+    transition: none;
+    transform: translateY(var(--to));
+  }
+}

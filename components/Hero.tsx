@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import s from "./Hero.module.css";
 import { ArrowDown, ArrowUpRight, WhatsApp } from "./Icons";
+import RollingNumber from "./RollingNumber";
 import {
   brand,
   person,
@@ -97,10 +98,10 @@ export default function Hero() {
               <WhatsApp size={15} />
               Free check-up
             </a>
-            <Link className="action" href="/investments/">
+            <SiteLink className="action" href="/investments/">
               Start with investments
               <ArrowUpRight size={14} />
-            </Link>
+            </SiteLink>
           </div>
         </div>
       </div>
@@ -109,8 +110,7 @@ export default function Hero() {
         {figures.map((f) => (
           <div className={s.figure} key={f.label}>
             <span className={`${s.figureValue} num`}>
-              {f.value}
-              {f.suffix}
+              <RollingNumber value={`${f.value}${f.suffix}`} />
             </span>
             <span className={s.figureLabel}>{f.label}</span>
           </div>

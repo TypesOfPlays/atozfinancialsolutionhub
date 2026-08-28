@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import s from "./ServiceBlock.module.css";
 import { ArrowRight } from "./Icons";
 import { asset, type Service } from "@/lib/site";
@@ -78,7 +78,30 @@ export default function ServiceBlock({
       </div>
 
       <div className={s.stagger}>
-        <h2 className={s.title}>{service.title}</h2>
+        {/* Split into characters so the title assembles letter by letter
+            against the photo wipe. One transform per character, no JS per
+            frame — it stays cheap on a mid-range phone. */}
+        <h2
+          className={s.title}
+          aria-label={service.title}
+          style={{ viewTransitionName: `title-${service.key}` }}
+        >
+          <span className={s.titleMask} aria-hidden="true">
+            {[...service.title].map((ch, c) =>
+              ch === " " ? (
+                <span className={s.titleSpace} key={c} />
+              ) : (
+                <span
+                  className={s.char}
+                  key={c}
+                  style={{ ["--c" as string]: `${c * 42}ms` }}
+                >
+                  {ch}
+                </span>
+              )
+            )}
+          </span>
+        </h2>
         <p className={s.hook}>{service.hook}</p>
         <ul className={s.items}>
           {service.items.slice(0, 4).map((it) => (
@@ -87,10 +110,10 @@ export default function ServiceBlock({
             </li>
           ))}
         </ul>
-        <Link className={s.go} href={service.href}>
+        <SiteLink className={s.go} href={service.href}>
           See everything covered
           <ArrowRight size={14} />
-        </Link>
+        </SiteLink>
       </div>
     </div>
   );

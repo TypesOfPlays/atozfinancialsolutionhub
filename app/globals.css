@@ -7,6 +7,32 @@
    graded to near-monochrome so the green is never competing with them.
    ========================================================================= */
 
+/* Native cross-document view transitions. Costs no JavaScript, and browsers
+   without support simply do an ordinary page load. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A morphing title should travel, not cross-fade. */
+::view-transition-group(*) {
+  animation-duration: 0.62s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
 :root {
   /* Ground */
   --ink: #0b0b0c;
@@ -150,21 +176,15 @@ h4 {
 }
 
 .display-xl {
-  font-size: clamp(2.75rem, 8.6vw, 6.5rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-}
-
-/* The service titles carry the page now, so they get the biggest voice. */
-.display-hero {
-  font-size: clamp(3.25rem, 12vw, 10rem);
+  font-size: clamp(2.75rem, 9.4vw, 7.5rem);
   line-height: 0.82;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.05em;
 }
 
 .display-lg {
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.25rem, 6.8vw, 5.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.042em;
 }
 
 .display-md {

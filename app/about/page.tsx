@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import a from "./about.module.css";
 import h from "../home.module.css";
 import Marquee from "@/components/Marquee";
@@ -243,10 +243,10 @@ export default function AboutPage() {
               <WhatsApp size={15} />
               Free check-up
             </a>
-            <Link className="action" href="/contact/">
+            <SiteLink className="action" href="/contact/">
               Contact
               <ArrowUpRight size={14} />
-            </Link>
+            </SiteLink>
           </div>
         </div>
       </section>

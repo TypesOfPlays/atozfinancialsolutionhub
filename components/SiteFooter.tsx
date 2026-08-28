@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import s from "./SiteFooter.module.css";
 import { Phone, Mail, Pin, WhatsApp } from "./Icons";
 import {
@@ -26,9 +26,9 @@ export default function SiteFooter() {
           height={405}
           alt={brand.name}
         />
-        <Link href="/contact/" className={s.signoff}>
+        <SiteLink href="/contact/" className={s.signoff}>
           Let&rsquo;s talk
-        </Link>
+        </SiteLink>
 
         <div className={s.grid}>
           <div className={s.col}>
@@ -62,9 +62,9 @@ export default function SiteFooter() {
           <div className={s.col}>
             <p className={s.colHead}>Practice</p>
             {nav.map((item) => (
-              <Link key={item.href} href={item.href} className={s.link}>
+              <SiteLink key={item.href} href={item.href} className={s.link}>
                 {item.label}
-              </Link>
+              </SiteLink>
             ))}
           </div>
 

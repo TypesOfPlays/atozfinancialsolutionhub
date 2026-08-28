@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import s from "./ServicePage.module.css";
 import SipCurve from "./SipCurve";
 import Marquee from "./Marquee";
@@ -23,7 +23,10 @@ export default function ServicePage({ service }: { service: Service }) {
           <p className={s.numeralText}>Chapter {service.chapter} · The practice</p>
         </div>
 
-        <h1 className={s.title}>
+        <h1
+          className={s.title}
+          style={{ viewTransitionName: `title-${service.key}` }}
+        >
           <span className="linemask">
             <span>{service.title}</span>
           </span>
@@ -126,10 +129,10 @@ export default function ServicePage({ service }: { service: Service }) {
                 <WhatsApp size={15} />
                 Message us on WhatsApp
               </a>
-              <Link className="action" href="/contact/">
+              <SiteLink className="action" href="/contact/">
                 All ways to reach us
                 <ArrowUpRight size={14} />
-              </Link>
+              </SiteLink>
             </div>
           </div>
         </div>
@@ -139,11 +142,11 @@ export default function ServicePage({ service }: { service: Service }) {
         <div className="shell">
           <div className={s.next}>
             {others.map((o) => (
-              <Link className={s.nextItem} href={o.href} key={o.key}>
+              <SiteLink className={s.nextItem} href={o.href} key={o.key}>
                 <span className={s.nextLabel}>Chapter {o.chapter}</span>
                 <h2 className={s.nextTitle}>{o.title}</h2>
                 <p className={s.nextNote}>{o.standfirst}</p>
-              </Link>
+              </SiteLink>
             ))}
           </div>
         </div>

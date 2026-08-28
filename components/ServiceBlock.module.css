@@ -5,7 +5,7 @@
 .block {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: stretch;
   min-height: min(80svh, 720px);
   border-top: 1px solid var(--rule-faint);
@@ -150,11 +150,49 @@
   font-family: var(--font-display), sans-serif;
   font-weight: 200;
   text-transform: uppercase;
-  letter-spacing: -0.045em;
-  font-size: clamp(2.75rem, 7.4vw, 6.5rem);
-  line-height: 0.84;
+  letter-spacing: -0.055em;
+  font-size: clamp(2.75rem, 8.8vw, 8rem);
+  line-height: 0.78;
   color: var(--text);
   margin: 0;
+  /* The title is allowed to run past its column into the gutter — the words
+     are the layout here, not something poured into a box. */
+  width: max-content;
+  max-width: min(120%, 92vw);
+  position: relative;
+  z-index: 4;
+}
+
+@media (max-width: 900px) {
+  .title {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* The mask each character rises out of. */
+.titleMask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.char {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.95s var(--ease);
+  transition-delay: calc(0.32s + var(--c, 0ms));
+  will-change: transform;
+}
+
+.in .char {
+  transform: none;
+}
+
+.titleSpace {
+  display: inline-block;
+  width: 0.28em;
 }
 
 .hook {
@@ -210,7 +248,7 @@
 }
 
 /* Staggered entrance for the type, choreographed against the wipe. */
-.stagger > * {
+.stagger > *:not(.title) {
   opacity: 0;
   transform: translateY(18px);
   transition:
@@ -218,7 +256,7 @@
     transform 0.9s var(--ease);
 }
 
-.in .stagger > * {
+.in .stagger > *:not(.title) {
   opacity: 1;
   transform: none;
 }
@@ -233,6 +271,7 @@
   .img,
   .figure::before,
   .rule,
+  .char,
   .stagger > * {
     transition: none;
     transform: none;

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteLink from "@/components/SiteLink";
 import h from "./home.module.css";
 import Hero from "@/components/Hero";
 import BootScreen from "@/components/BootScreen";
@@ -109,14 +109,14 @@ export default function HomePage() {
               </div>
 
               <div className={h.closeLinks}>
-                <Link className="tlink" href="/about/">
+                <SiteLink className="tlink" href="/about/">
                   About {brand.lineOne}
                   <ArrowUpRight size={13} />
-                </Link>
-                <Link className="tlink" href="/contact/">
+                </SiteLink>
+                <SiteLink className="tlink" href="/contact/">
                   All ways to reach us
                   <ArrowUpRight size={13} />
-                </Link>
+                </SiteLink>
               </div>
 
             </div>

@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: clamp(104px, 14vh, 140px);
+  padding-top: clamp(96px, 12vh, 132px);
   padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
   overflow: hidden;
   isolation: isolate;
@@ -180,12 +180,12 @@
   font-family: var(--font-display), sans-serif;
   font-weight: 200;
   text-transform: uppercase;
-  letter-spacing: -0.038em;
-  font-size: clamp(2.5rem, 8.2vw, 6rem);
-  line-height: 0.87;
+  letter-spacing: -0.05em;
+  font-size: min(clamp(2.75rem, 9.6vw, 8.25rem), 12.2vh);
+  line-height: 0.8;
   color: var(--text);
   margin: 0;
-  max-width: 15ch;
+  max-width: 13ch;
 }
 
 .headlineEmber {
@@ -194,7 +194,7 @@
 
 /* Single column: nothing may sit on top of the photograph. */
 .body {
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(1.5rem, 3.2vh, 2.75rem);
 }
 
 .sentence {
@@ -214,7 +214,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vh, 2.25rem);
 }
 
 /* On a phone both actions run full width so they read as one stack rather
@@ -234,8 +234,8 @@
 .figures {
   position: relative;
   z-index: 3;
-  margin-top: clamp(1.75rem, 5vw, 4.5rem);
-  padding-top: 1.35rem;
+  margin-top: clamp(1.5rem, 4vh, 3.25rem);
+  padding-top: 1.25rem;
   border-top: 1px solid var(--rule-faint);
   display: flex;
   flex-wrap: wrap;
