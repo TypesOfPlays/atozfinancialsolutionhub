@@ -1,0 +1,27 @@
+{
+  "_comment": "REFERENCE ONLY — this file is not read by the site. Copy any item below into content/gallery.json to switch the gallery on. The section stays hidden while gallery.json has an empty items list.",
+
+  "heading": "From the practice",
+  "standfirst": "Client meets, community sessions and the occasional explainer.",
+  "items": [
+    {
+      "kind": "photo",
+      "title": "Community session, Bhubaneswar",
+      "caption": "Optional. One line under the title.",
+      "image": "/img/gallery/community-session.jpg"
+    },
+    {
+      "kind": "video",
+      "title": "What a SIP actually does",
+      "caption": "Paste any normal YouTube or Vimeo link — no file upload needed.",
+      "videoUrl": "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+    },
+    {
+      "kind": "video",
+      "title": "A video with your own cover frame",
+      "caption": "Add image too if you want to choose the thumbnail yourself.",
+      "videoUrl": "https://youtu.be/XXXXXXXXXXX",
+      "image": "/img/gallery/my-cover.jpg"
+    }
+  ]
+}

@@ -134,6 +134,19 @@ Add new photography to `source-images/`, add an entry to the `ASSETS` map in
 the client's promotional posters — the poster artwork itself is deliberately
 unused, since its navy-and-gold styling conflicts with the site.
 
+## Photos and videos
+
+Full detail in **`content/README.md`**. The short version:
+
+- **Photos** go in `public/img/gallery/`, then get an entry in
+  `content/gallery.json` with `"image": "/img/gallery/your-file.jpg"`.
+- **Videos are never uploaded.** Put the clip on YouTube or Vimeo and paste the
+  normal link into `videoUrl`. Every link shape works.
+- **The gallery section hides itself while the list is empty.** That is
+  deliberate, not a bug — it stops the live site showing an empty placeholder.
+  It ships empty, so you will not see it until the first item is added.
+- Santwana does all of this herself at **/admin/** once Netlify is set up.
+
 ## Enquiry forms
 
 Every form offers two routes, as requested:
@@ -148,11 +161,33 @@ Every form offers two routes, as requested:
    NEXT_PUBLIC_WEB3FORMS_KEY=your-key-here
    ```
 
-   Get one at https://web3forms.com — it is free, and the key is public by
-   design. Point it at `santwanamohapatra@gmail.com`.
+### Getting the key
 
-   **Without the key the email button shows a clear message telling the visitor
-   to use WhatsApp instead.** Nothing silently fails, but do set it up.
+1. Go to **https://web3forms.com** and click *Create your Form*.
+2. Enter the inbox that should receive enquiries —
+   `santwanamohapatra@gmail.com` — and verify it. There is no account or
+   password to manage; the access key arrives by email.
+3. Free forever: **250 submissions a month**, no card. Submissions are also
+   stored on their dashboard for 30 days.
+
+### Where to put it
+
+The key is read at **build time**, so it must be set wherever the site is built
+and the site rebuilt afterwards — restarting the dev server is not enough.
+
+| Where | How |
+|---|---|
+| Local dev | Paste it into `.env.local` (already created, gitignored) |
+| Netlify | Site configuration → Environment variables → `NEXT_PUBLIC_WEB3FORMS_KEY` |
+| GitHub Actions | Settings → Secrets and variables → Actions → new secret named `WEB3FORMS_KEY` |
+
+The `NEXT_PUBLIC_` prefix means the key ships inside the browser bundle and is
+publicly readable. That is how Web3Forms is designed — the key only permits
+sending to that one inbox, it cannot read anything. The form also carries a
+hidden honeypot field to catch bots.
+
+**Without the key nothing silently fails:** the email button shows a message
+telling the visitor to use WhatsApp or write directly.
 
 ## Before launch — client to confirm
 

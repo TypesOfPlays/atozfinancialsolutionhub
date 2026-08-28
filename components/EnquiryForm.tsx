@@ -29,6 +29,10 @@ const EMPTY: Values = {
 
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
+function looksLikeEmail(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
+}
+
 export default function EnquiryForm() {
   const [v, setV] = useState<Values>(EMPTY);
   const [touched, setTouched] = useState(false);
@@ -92,9 +96,14 @@ export default function EnquiryForm() {
           from_name: "A to Z Financial Solution Hub",
           name: v.name,
           phone: v.phone,
-          email: v.email || "(not given)",
           interest: v.interest,
           message: v.message || "(no message)",
+          // Email is optional on this form — phone is what we actually require.
+          // The field must be omitted rather than filled with placeholder text,
+          // because Web3Forms validates it and would reject the submission.
+          ...(looksLikeEmail(v.email)
+            ? { email: v.email.trim(), replyto: v.email.trim() }
+            : {}),
         }),
       });
       const data = await res.json();
