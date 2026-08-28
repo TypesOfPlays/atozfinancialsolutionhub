@@ -45,18 +45,18 @@
   --text-muted: #a2977f; /* 7.0:1 on --ink */
   --text-faint: #6e6656;
 
-  /* Signal — champagne gold. The only colour on the page. */
-  --ember: #c6a664; /* 8.6:1 on --ink */
-  --ember-deep: #a8843f;
-  --ember-wash: rgba(198, 166, 100, 0.08);
+  /* Signal — jade. The only colour on the page. */
+  --ember: #3fb183; /* 7.4:1 on --ink */
+  --ember-deep: #2b8a64;
+  --ember-wash: rgba(63, 177, 131, 0.09);
 
   /* Errors must never borrow the accent: a green error reads as success. */
   --alert: #d4674f; /* 5.5:1 on --ink */
 
   /* Structure */
-  --rule: rgba(198, 166, 100, 0.22);
-  --rule-strong: rgba(198, 166, 100, 0.42);
-  --rule-faint: rgba(198, 166, 100, 0.12);
+  --rule: rgba(168, 150, 137, 0.2);
+  --rule-strong: rgba(168, 150, 137, 0.38);
+  --rule-faint: rgba(168, 150, 137, 0.1);
 
   /* Rhythm */
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
@@ -139,12 +139,12 @@ html {
   background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(198, 166, 100, 0.26);
+  background: rgba(168, 150, 137, 0.26);
   border: 3px solid var(--ink);
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(198, 166, 100, 0.55);
+  background: rgba(63, 177, 131, 0.5);
 }
 
 :focus-visible {
@@ -252,9 +252,9 @@ h4 {
   --text: #14140f;
   --text-muted: #4a443c; /* 8.3:1 on paper */
   --text-faint: #6f675d;
-  --ember: #7a5a1c; /* 5.9:1 on paper — the gold, darkened to hold up */
-  --ember-deep: #5c4314;
-  --ember-wash: rgba(122, 90, 28, 0.08);
+  --ember: #1c7a55; /* 4.6:1 on paper — the jade, darkened to hold up */
+  --ember-deep: #14563c;
+  --ember-wash: rgba(28, 122, 85, 0.08);
   --rule: rgba(20, 20, 15, 0.22);
   --rule-strong: rgba(20, 20, 15, 0.42);
   --rule-faint: rgba(20, 20, 15, 0.12);

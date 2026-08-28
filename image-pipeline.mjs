@@ -22,7 +22,10 @@ const ASSETS = {
   // sitting on a dark ground, which is why it works on the ink canvas.
   "portrait-advocate": {
     file: "poster-mission.jpg",
-    crop: { left: 585, top: 70, width: 495, height: 745 },
+    // Cropped shorter than the full figure on purpose: the hero is sized by
+    // its content, so a tall portrait would be cropped from the top and cut
+    // her head off. Losing frame at the chest costs nothing.
+    crop: { left: 585, top: 70, width: 495, height: 600 },
     widths: [900],
   },
   // Secondary headshot, cut from the insurance-partners poster.

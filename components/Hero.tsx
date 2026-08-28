@@ -50,7 +50,7 @@ export default function Hero() {
           className={s.portrait}
           src={asset("/img/portrait-advocate.webp")}
           width={495}
-          height={745}
+          height={600}
           alt={`${person.name}, advocate and financial advisor, Bhubaneswar`}
           fetchPriority="high"
           decoding="async"
