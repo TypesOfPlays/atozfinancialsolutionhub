@@ -139,6 +139,14 @@ is ever hidden** — the site reads as a complete static document.
 12. **Rolling figures** — each digit in the hero is a stacked column of 0–9
     translated to its value. One transform per digit; nothing runs per frame.
 
+13. **The consultation panel** — a corner panel, not a screen-blocking modal,
+    offering the free check-up after 12 seconds. It appears **once ever**:
+    dismissal is remembered in `localStorage` rather than nagging each visit. It
+    is suppressed on the contact page, and cancelled outright if the visitor has
+    already scrolled to the booking form — someone already converting should not
+    be interrupted to be asked to convert. Closes on the button or Escape, and
+    it never steals focus.
+
 Because links are now document navigations, the opening sequence would replay on
 every click. It is suppressed for internal navigation via a session flag and
 still plays on a genuine refresh.

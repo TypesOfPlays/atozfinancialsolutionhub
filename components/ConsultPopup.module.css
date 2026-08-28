@@ -1,0 +1,119 @@
+/* A corner panel, not a screen-blocking modal. It never covers the page, never
+   traps the visitor, and can be ignored entirely — which is the difference
+   between an offer and an interruption. */
+
+.panel {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2.25rem);
+  bottom: clamp(1rem, 2.5vw, 2.25rem);
+  z-index: 95;
+  width: min(380px, calc(100vw - 2rem));
+  background: var(--ink-raised);
+  border: 1px solid var(--rule);
+  padding: clamp(1.5rem, 2.5vw, 2rem);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.8s var(--ease);
+}
+
+.open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* On a phone it sits above the fixed call rail rather than on top of it. */
+@media (max-width: 1080px) {
+  .panel {
+    left: clamp(0.75rem, 3vw, 1.25rem);
+    right: clamp(0.75rem, 3vw, 1.25rem);
+    bottom: calc(52px + clamp(0.75rem, 3vw, 1.25rem));
+    width: auto;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.label {
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin: 0;
+  padding-top: 0.3rem;
+}
+
+/* Generous hit area — a close control that is hard to hit is the irritating
+   part of every popup. */
+.close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin: -0.6rem -0.6rem 0 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.35s var(--ease);
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--ember);
+}
+
+.title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+  line-height: 0.95;
+  color: var(--text);
+  margin: 0 0 0.85rem;
+}
+
+.note {
+  margin: 0 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.actions > * {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.panelAction {
+  --pad-y: 0.85rem;
+  font-size: 0.6875rem;
+  padding-inline: 1.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+    transform: none;
+  }
+}

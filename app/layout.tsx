@@ -4,6 +4,7 @@ import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import MotionGate from "@/components/MotionGate";
+import ConsultPopup from "@/components/ConsultPopup";
 import { brand, person, contact, SITE_URL } from "@/lib/site";
 
 const display = Jost({
@@ -125,6 +126,7 @@ export default function RootLayout({
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <ConsultPopup />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
