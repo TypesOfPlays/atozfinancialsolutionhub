@@ -63,22 +63,30 @@ export default function Hero() {
         <div className={s.meta}>
           <span className={s.metaLine} />
           <p className={s.metaText}>
+            <span className={s.metaIndex}>[01]</span>
             {brand.city} · {brand.tagline}
           </p>
         </div>
 
-        <h1 className={s.headline}>
-          <span className="linemask">
-            <span>Money is</span>
+        <h1 className={`${s.headline} reveal`}>
+          Money is a question of{" "}
+          <span className={s.headlineEmber}>
+            whom you ask
+            {/* Drawn by hand, not ruled: the one gesture on the page that is
+                not a straight line. */}
+            <svg
+              className={s.swash}
+              viewBox="0 0 300 14"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                className={s.swashPath}
+                d="M2 9.5C48 4.2 104 2.4 158 3.6c40 .9 84 3.4 140 6.6"
+              />
+            </svg>
           </span>
-          <span className="linemask">
-            <span style={{ ["--d" as string]: "90ms" }}>a question of</span>
-          </span>
-          <span className="linemask">
-            <span className={s.headlineEmber} style={{ ["--d" as string]: "180ms" }}>
-              whom you ask
-            </span>
-          </span>
+          .
         </h1>
 
         <div className={s.body}>
@@ -106,9 +114,10 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className={`shell ${s.figures} reveal`} style={{ ["--d" as string]: "520ms" }}>
+      <div className={`shell ${s.figures}`}>
         {figures.map((f) => (
           <div className={s.figure} key={f.label}>
+            <span className={s.figureMark} aria-hidden="true" />
             <span className={`${s.figureValue} num`}>
               <RollingNumber value={`${f.value}${f.suffix}`} />
             </span>

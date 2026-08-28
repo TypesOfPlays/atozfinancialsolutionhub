@@ -23,10 +23,14 @@ reveal. No layout was copied.
 
 ## Colour
 
-Ground and neutrals are **sampled from the one real photograph** — her advocate
-blacks and the warm stone of the Bar Association steps. The accent is **jade**,
-chosen by the client, and it is the only colour on the page. It also happens to
-echo the green already inside the A to Z logo mark.
+**Luxurious black.** Warm onyx `#0B0A08`, never a cold blue-black, with warm
+cream and champagne-grey as the neutrals. The accent is **champagne gold**
+`#C6A664` and it is the only colour on the page.
+
+Gold on black is the most crowded look in luxury, so the discipline is where it
+is *withheld*: gold appears on the turn of the headline, the primary action, the
+figures and the active state — and nowhere else. The moment it spreads to
+borders, icons and hovers it cheapens.
 
 Because the source photographs carry the old branding's gold, the hero's gold
 burst is knocked out by a targeted radial overlay rather than by desaturating the
@@ -35,15 +39,15 @@ photographs keep their real colour.
 
 | Token | Value | Role |
 |---|---|---|
-| `--ink` | `#0b0b0c` | The ground, everywhere |
+| `--ink` | `#0b0a08` | The ground, everywhere |
 | `--ink-raised` | `#111112` | Select menus, rare raised surfaces |
 | `--ink-deep` | `#060607` | Text on ember fills |
 | `--paper` | `#f2eee7` | Inverted fills |
 | `--text` | `#e8e3db` | Primary text |
 | `--text-muted` | `#a89689` | Body copy — 6.9:1 on ink |
 | `--text-faint` | `#7d7069` | Labels, captions, axis ticks |
-| `--ember` | `#3fb183` | The single accent — 7.3:1 on ink |
-| `--ember-deep` | `#2b8a64` | Deeper accent |
+| `--ember` | `#c6a664` | The single accent, champagne gold — 8.6:1 on ink |
+| `--ember-deep` | `#a8843f` | Deeper accent |
 | `--ember-wash` | `rgba(63,177,131,0.09)` | Hover fields |
 | `--alert` | `#d4674f` | Errors only — never the accent, since a green error reads as success |
 | `--rule` / `--rule-strong` / `--rule-faint` | stone at 0.20 / 0.38 / 0.10 | All structure |

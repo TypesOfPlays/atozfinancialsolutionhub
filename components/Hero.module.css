@@ -1,3 +1,7 @@
+/* The hero is mostly empty on purpose. The headline sits low, the way a
+   title sits at the foot of a plate, and the advisor's card occupies the
+   opposite corner. Space is the luxury. */
+
 .hero {
   position: relative;
   min-height: 100svh;
@@ -11,16 +15,14 @@
 }
 
 /* ------------------------------------------------------------- portrait
-   The source is a promotional poster with a gold burst behind her. Rather
-   than fight it with a composited mask (which browsers disagree about), the
-   frame is dissolved with ink-coloured gradients painted over it — the ground
-   is a flat colour, so this is exact and it never fails to composite. */
+   She is a presence in the room, not the subject of the frame: large, far
+   right, dissolved into the ground. */
 
 .portraitWrap {
   position: absolute;
-  right: -1%;
+  right: -2%;
   bottom: 0;
-  width: clamp(340px, 38vw, 580px);
+  width: clamp(320px, 34vw, 520px);
   z-index: 0;
   pointer-events: none;
   will-change: transform;
@@ -30,50 +32,38 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: contrast(1.14) saturate(1.04) brightness(1.06);
+  filter: contrast(1.1) saturate(0.42) brightness(0.92) sepia(0.14);
 }
 
-/* Dissolves the top and left edges of the photograph into the page. */
 .portraitWrap::before {
   content: "";
   position: absolute;
   inset: -1px;
   background:
-    /* the gold rays, top-right */
     radial-gradient(
-      58% 46% at 88% 16%,
+      56% 44% at 88% 16%,
       var(--ink) 0%,
-      rgba(11, 11, 12, 0.88) 38%,
-      rgba(11, 11, 12, 0.4) 62%,
-      transparent 84%
+      rgba(11, 10, 8, 0.86) 40%,
+      transparent 82%
     ),
     linear-gradient(
       to right,
       var(--ink) 0%,
-      rgba(11, 11, 12, 0.9) 10%,
-      rgba(11, 11, 12, 0.28) 30%,
-      transparent 52%
+      rgba(11, 10, 8, 0.92) 12%,
+      rgba(11, 10, 8, 0.3) 34%,
+      transparent 56%
     ),
-    linear-gradient(
-      to bottom,
-      var(--ink) 0%,
-      rgba(11, 11, 12, 0.6) 11%,
-      transparent 28%
-    );
+    linear-gradient(to bottom, var(--ink) 0%, rgba(11, 10, 8, 0.55) 12%, transparent 30%);
   z-index: 1;
 }
 
-/* Neutralises the poster's gold burst so the jade accent stands alone. */
+/* A warm rim, as if lit by a single lamp. */
 .portraitWrap::after {
   content: "";
   position: absolute;
   inset: -1px;
   background:
-    radial-gradient(
-      46% 38% at 40% 26%,
-      rgba(214, 232, 226, 0.22),
-      transparent 70%
-    ),
+    radial-gradient(44% 36% at 42% 26%, rgba(198, 166, 100, 0.2), transparent 72%),
     linear-gradient(to top, var(--ink) 1%, transparent 20%);
   mix-blend-mode: soft-light;
   z-index: 2;
@@ -81,34 +71,20 @@
 
 @media (max-width: 1080px) {
   .portraitWrap {
-    right: -6%;
-    width: min(62vw, 440px);
-    opacity: 0.62;
+    right: -8%;
+    width: min(58vw, 400px);
+    opacity: 0.6;
   }
 }
 
-/* On a phone the type sits over her, so she moves low and right and the
-   scrim underneath the text does the rest. */
 @media (max-width: 640px) {
   .portraitWrap {
     right: -20%;
-    bottom: -2%;
     width: 104vw;
-    opacity: 0.46;
+    opacity: 0.4;
   }
 }
 
-/* Centre the whole block on a phone: anchoring it to the bottom left a dead
-   zone above the fold and pushed the figures under the fixed call rail. */
-@media (max-width: 900px) {
-  .hero {
-    justify-content: center;
-    padding-top: 92px;
-    padding-bottom: clamp(2rem, 6vw, 3rem);
-  }
-}
-
-/* A scrim behind the text block so body copy never competes with the photo. */
 .scrim {
   position: absolute;
   inset: 0;
@@ -117,8 +93,8 @@
   background: linear-gradient(
     to right,
     var(--ink) 0%,
-    rgba(11, 11, 12, 0.82) 38%,
-    rgba(11, 11, 12, 0.2) 62%,
+    rgba(11, 10, 8, 0.84) 36%,
+    rgba(11, 10, 8, 0.2) 62%,
     transparent 78%
   );
 }
@@ -128,8 +104,8 @@
     background: linear-gradient(
       to bottom,
       var(--ink) 4%,
-      rgba(11, 11, 12, 0.84) 30%,
-      rgba(11, 11, 12, 0.84) 76%,
+      rgba(11, 10, 8, 0.86) 30%,
+      rgba(11, 10, 8, 0.86) 76%,
       var(--ink) 97%
     );
   }
@@ -143,26 +119,17 @@
   width: 100%;
 }
 
+/* Bracketed, the way a plate is captioned. */
 .meta {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  margin-bottom: clamp(1.5rem, 4vw, 3.25rem);
-}
-
-@media (max-width: 640px) {
-  .metaText {
-    letter-spacing: 0.14em;
-    font-size: 0.5625rem;
-  }
-  .meta {
-    gap: 0.8rem;
-  }
+  gap: 0.9rem;
+  margin-bottom: clamp(1.25rem, 3vh, 2.25rem);
 }
 
 .metaLine {
   height: 1px;
-  width: clamp(28px, 6vw, 88px);
+  width: clamp(24px, 5vw, 72px);
   background: var(--ember);
   flex-shrink: 0;
 }
@@ -170,39 +137,90 @@
 .metaText {
   font-size: 0.625rem;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin: 0;
+}
+
+/* The bracketed index, as a plate is numbered. */
+.metaIndex {
+  color: var(--ember);
+  margin-right: 0.55rem;
 }
 
 .headline {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: -0.05em;
-  font-size: min(clamp(2.75rem, 9.6vw, 8.25rem), 12.2vh);
-  line-height: 0.8;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
+  font-size: min(clamp(2.125rem, 5.8vw, 4.75rem), 11vh);
+  line-height: 1.04;
+  letter-spacing: -0.032em;
   color: var(--text);
   margin: 0;
-  max-width: 13ch;
+  max-width: 18ch;
 }
 
+/* The turn of the sentence: gold, italic, and set in the didone. The contrast
+   between the two faces is the whole idea — a blunt grotesque interrupted by
+   something drawn. */
 .headlineEmber {
+  position: relative;
+  font-family: var(--font-display), "Didot", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.012em;
   color: var(--ember);
+  white-space: nowrap;
 }
 
-/* Single column: nothing may sit on top of the photograph. */
+/* The swash beneath it, drawn rather than ruled. */
+.swash {
+  position: absolute;
+  left: -0.5%;
+  bottom: -0.16em;
+  width: 101%;
+  height: 0.22em;
+  overflow: visible;
+  color: var(--ember);
+  pointer-events: none;
+}
+
+.swashPath {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+}
+
+html[data-motion="on"] .swashPath {
+  transition: stroke-dashoffset 1.1s var(--ease) 0.55s;
+}
+
+html[data-motion="on"] :global(.is-in) .swashPath,
+html:not([data-motion="on"]) .swashPath {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swashPath {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
 .body {
-  margin-top: clamp(1.5rem, 3.2vh, 2.75rem);
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
 }
 
 .sentence {
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
-  line-height: 1.62;
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  line-height: 1.68;
   color: var(--text-muted);
   margin: 0;
-  max-width: 44ch;
+  max-width: 46ch;
 }
 
 .sentence strong {
@@ -213,16 +231,15 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.7rem;
   margin-top: clamp(1.5rem, 3vh, 2.25rem);
 }
 
-/* On a phone both actions run full width so they read as one stack rather
-   than two mismatched buttons. */
+.actions > * {
+  border-radius: 999px;
+}
+
 @media (max-width: 640px) {
-  .actions {
-    gap: 0.6rem;
-  }
   .actions > * {
     width: 100%;
     justify-content: center;
@@ -234,7 +251,7 @@
 .figures {
   position: relative;
   z-index: 3;
-  margin-top: clamp(1.5rem, 4vh, 3.25rem);
+  margin-top: clamp(1.5rem, 4vh, 3.5rem);
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule-faint);
   display: flex;
@@ -246,21 +263,31 @@
 .figure {
   display: flex;
   align-items: baseline;
-  gap: 0.7rem;
+  gap: 0.65rem;
+}
+
+/* A small gold lozenge before each mark, the way a rating carries a star. */
+.figureMark {
+  width: 5px;
+  height: 5px;
+  background: var(--ember);
+  transform: rotate(45deg);
+  align-self: center;
+  flex-shrink: 0;
+  margin-right: 0.2rem;
 }
 
 .figureValue {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-family: var(--font-display), "Didot", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
   line-height: 1;
   color: var(--ember);
-  letter-spacing: -0.01em;
 }
 
 .figureLabel {
   font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--text-faint);
   max-width: 22ch;
   line-height: 1.4;
@@ -270,7 +297,7 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   font-size: 0.5625rem;
   font-weight: 500;
   letter-spacing: 0.26em;
@@ -285,7 +312,7 @@
 }
 
 .cueArrow {
-  animation: nudge 2.4s var(--ease-soft) infinite;
+  animation: nudge 2.4s cubic-bezier(0.33, 1, 0.68, 1) infinite;
 }
 
 @keyframes nudge {

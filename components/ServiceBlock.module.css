@@ -148,27 +148,24 @@
 
 .title {
   font-family: var(--font-display), sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: -0.055em;
-  font-size: clamp(2.75rem, 8.8vw, 8rem);
-  line-height: 0.78;
+  font-weight: 400;
+  letter-spacing: -0.016em;
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  line-height: 1.02;
   color: var(--text);
   margin: 0;
-  /* The title is allowed to run past its column into the gutter — the words
-     are the layout here, not something poured into a box. */
-  width: max-content;
-  max-width: min(120%, 92vw);
+  /* A didone is wide: let it wrap on word boundaries inside its column
+     rather than running out of it and breaking mid-word. */
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
   position: relative;
   z-index: 4;
 }
 
-@media (max-width: 900px) {
-  .title {
-    width: auto;
-    max-width: 100%;
-  }
-}
+
 
 /* The mask each character rises out of. */
 .titleMask {

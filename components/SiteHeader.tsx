@@ -43,8 +43,8 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className={`${s.header} ${settled ? s.settled : ""}`}>
-        <div className={`shell ${s.inner}`}>
+      <header className={s.header}>
+        <div className={`${s.pill} ${settled ? s.settled : ""}`}>
           <SiteLink href="/" className={s.mark} aria-label={`${brand.name}, home`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -82,7 +82,7 @@ export default function SiteHeader() {
               rel="noopener noreferrer"
             >
               <WhatsApp size={14} />
-              Talk to us
+              <span>Talk to us</span>
             </a>
             <button
               type="button"
