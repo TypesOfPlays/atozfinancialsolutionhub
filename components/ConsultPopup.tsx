@@ -20,7 +20,7 @@ const MESSAGE =
  * - it is a corner panel, never a screen-blocking modal, so it can be ignored;
  * - once dismissed it is remembered in localStorage and never returns, rather
  *   than reappearing every visit;
- * - it does not appear on the contact page, or once the visitor has already
+ * - it appears on the home page only, and is cancelled once the visitor has
  *   scrolled to the booking form — someone already converting should not be
  *   interrupted to be asked to convert;
  * - closing works from the button, Escape, or acting on it;
@@ -42,8 +42,10 @@ export default function ConsultPopup() {
   };
 
   useEffect(() => {
-    // Already seen, or already on the page whose whole job is this offer.
-    if (pathname?.startsWith("/contact")) return;
+    // Home page only. Deeper pages mean the visitor is already engaged, and
+    // every page already carries the contact actions.
+    const path = (pathname || "/").replace(/\/+$/, "") || "/";
+    if (path !== "/") return;
     try {
       if (localStorage.getItem(SEEN_KEY) === "1") return;
     } catch {

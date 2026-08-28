@@ -321,5 +321,16 @@ export function asset(path: string): string {
   return `${BASE_PATH}${path}`;
 }
 
+/**
+ * Internal page links need the same treatment as assets. `next/link` used to
+ * prepend basePath on its own; now that navigation is plain anchors, this has
+ * to do it, or every link 404s on a sub-path host like GitHub Pages.
+ * External, hash, tel: and mailto: targets are passed straight through.
+ */
+export function href(path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  return `${BASE_PATH}${path}`;
+}
+
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.atozfinancialsolutionhub.com";

@@ -1,6 +1,7 @@
 "use client";
 
 import type { AnchorHTMLAttributes } from "react";
+import { href as withBasePath } from "@/lib/site";
 
 /**
  * Internal navigation, as a real document navigation rather than a client-side
@@ -24,7 +25,7 @@ export default function SiteLink({
 }: { href: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a
-      href={href}
+      href={withBasePath(href)}
       onClick={() => {
         try {
           sessionStorage.setItem("sm-internal-nav", "1");
