@@ -23,40 +23,16 @@ Then open http://localhost:3210.
 **Do not run `npm run build` while the dev server is running.** They share
 `.next/` and the build will corrupt the running dev server. Stop dev first.
 
-## Deploying to Netlify (recommended — this is what powers the editor)
+## Deploying to Netlify (alternative host)
 
-Netlify is the primary host because it provides the login the content editor
-needs. GitHub Pages cannot: it is static-only, with nowhere for an admin panel
-to save anything.
+`netlify.toml` is committed, so **Add new site → Import an existing project**
+and point it at this repo — build command and publish directory are already
+set. Serves from the domain root, so no base path is needed.
 
-1. Netlify → **Add new site → Import an existing project** → pick this repo.
-   Build command and publish directory are already set in `netlify.toml`.
-2. Netlify → **Site configuration → Identity → Enable Identity**.
-3. Under Identity → **Registration**, set it to **Invite only**.
-4. Under Identity → **Services → Git Gateway**, click **Enable Git Gateway**.
-   This is what lets her save without a GitHub account.
-5. Identity → **Invite users** → invite Santwana's email. She accepts the email,
-   sets a password, and that is her login.
-6. Add the enquiry-form key under **Environment variables** as
-   `NEXT_PUBLIC_WEB3FORMS_KEY`.
+Add `NEXT_PUBLIC_WEB3FORMS_KEY` under Site configuration → Environment
+variables.
 
-### How she edits the site
-
-She goes to **yoursite.com/admin/**, logs in, and gets a visual editor.
-
-- **Photos & Videos** — add, reorder or delete items. For a photo she uploads an
-  image. For a video she pastes a normal YouTube or Vimeo link from the address
-  bar; nothing needs converting.
-- Hitting **Publish** commits to the repo and the site rebuilds in about a
-  minute. No code, no GitHub, no deploys to run.
-- **The gallery section disappears entirely when she empties the list**, so the
-  site never shows an empty placeholder.
-
-Ask her to keep uploads under about 1 MB — the editor shows that hint, but it
-cannot enforce it, and large photos are the easiest way to make the site slow on
-mobile data.
-
-## Deploying to GitHub Pages (alternative, no editor)
+## Deploying to GitHub Pages
 
 The repo has a workflow at `.github/workflows/deploy.yml` that builds and
 publishes on every push to `main`.
@@ -133,19 +109,6 @@ Add new photography to `source-images/`, add an entry to the `ASSETS` map in
 `image-pipeline.mjs`, and re-run. The two hero portraits are crops taken from
 the client's promotional posters — the poster artwork itself is deliberately
 unused, since its navy-and-gold styling conflicts with the site.
-
-## Photos and videos
-
-Full detail in **`content/README.md`**. The short version:
-
-- **Photos** go in `public/img/gallery/`, then get an entry in
-  `content/gallery.json` with `"image": "/img/gallery/your-file.jpg"`.
-- **Videos are never uploaded.** Put the clip on YouTube or Vimeo and paste the
-  normal link into `videoUrl`. Every link shape works.
-- **The gallery section hides itself while the list is empty.** That is
-  deliberate, not a bug — it stops the live site showing an empty placeholder.
-  It ships empty, so you will not see it until the first item is added.
-- Santwana does all of this herself at **/admin/** once Netlify is set up.
 
 ## Enquiry forms
 

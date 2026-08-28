@@ -129,17 +129,6 @@ only** — the logo's own "A to Z" lettering would duplicate the site's wordmark
 its grey subtitle is illegible on ink. The mark appears in the header lockup, the
 footer, the boot sequence, and as the favicon (`app/icon.png`, composited on ink).
 
-## The gallery
-
-`content/gallery.json` drives an optional media section that Santwana edits
-herself. Video is never uploaded — she pastes a YouTube or Vimeo link and
-`lib/video.ts` parses every URL shape those sites hand out. Nothing loads from
-a video host until a visitor clicks: the tile shows a poster frame and only
-then swaps in the iframe.
-
-**When the list is empty the entire section renders nothing** — the site never
-shows a hollow "coming soon" block.
-
 ## Imagery
 
 Two kinds. The portraits are cut from the client's promotional posters, whose

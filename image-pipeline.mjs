@@ -23,18 +23,18 @@ const ASSETS = {
   "portrait-advocate": {
     file: "poster-mission.jpg",
     crop: { left: 585, top: 70, width: 495, height: 745 },
-    widths: [560, 900],
+    widths: [900],
   },
   // Secondary headshot, cut from the insurance-partners poster.
   "portrait-green": {
     file: "poster-insurance.jpg",
     crop: { left: 520, top: 80, width: 495, height: 480 },
-    widths: [420, 720],
+    widths: [720],
   },
   // The original full-length photograph outside the Bhubaneswar Bar Association.
   "portrait-full": {
     file: "santwana-bar-association.png",
-    widths: [720, 1060],
+    widths: [1060],
   },
 };
 
@@ -117,10 +117,7 @@ async function buildLogo() {
 
   const cutBuf = await cut.toBuffer();
 
-  for (const [name, crop, widths] of [
-    ["logo-mark", LOGO_MARK_CROP, [96, 192]],
-    ["logo-full", null, [420]],
-  ]) {
+  for (const [name, crop, widths] of [["logo-mark", LOGO_MARK_CROP, [192]]]) {
     for (const w of widths) {
       const suffix = w === Math.max(...widths) ? "" : `@${w}`;
       let img = sharp(cutBuf);

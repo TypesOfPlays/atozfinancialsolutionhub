@@ -4,8 +4,6 @@ import Hero from "@/components/Hero";
 import BootScreen from "@/components/BootScreen";
 import ChapterRail from "@/components/ChapterRail";
 import ServiceBlock from "@/components/ServiceBlock";
-import Gallery from "@/components/Gallery";
-import galleryContent from "@/content/gallery.json";
 import EnquiryForm from "@/components/EnquiryForm";
 import { WhatsApp, Phone, ArrowUpRight } from "@/components/Icons";
 import {
@@ -50,10 +48,6 @@ export default function HomePage() {
           paper={i % 2 === 1}
         />
       ))}
-
-      {/* Santwana's own photos and clips, edited at /admin. Renders nothing
-          at all while the list is empty. */}
-      <Gallery content={galleryContent} />
 
       {/* One action, and the proof that makes it easy to take. */}
       <section id="talk" className={`band ${h.close}`}>
