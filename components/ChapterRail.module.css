@@ -87,8 +87,8 @@
 }
 
 .numeral {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   width: 1.6rem;

@@ -47,7 +47,7 @@
   align-items: center;
   gap: clamp(1.5rem, 3vw, 2.75rem);
   padding-right: clamp(1.5rem, 3vw, 2.75rem);
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
   font-weight: 200;
   text-transform: uppercase;
   letter-spacing: 0.04em;

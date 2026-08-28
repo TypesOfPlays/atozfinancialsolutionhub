@@ -5,6 +5,7 @@ import SiteLink from "@/components/SiteLink";
 import s from "./Hero.module.css";
 import { ArrowDown, ArrowUpRight, WhatsApp } from "./Icons";
 import RollingNumber from "./RollingNumber";
+import Turn from "./Turn";
 import {
   brand,
   person,
@@ -70,22 +71,7 @@ export default function Hero() {
 
         <h1 className={`${s.headline} reveal`}>
           Money is a question of{" "}
-          <span className={s.headlineEmber}>
-            whom you ask
-            {/* Drawn by hand, not ruled: the one gesture on the page that is
-                not a straight line. */}
-            <svg
-              className={s.swash}
-              viewBox="0 0 300 14"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                className={s.swashPath}
-                d="M2 9.5C48 4.2 104 2.4 158 3.6c40 .9 84 3.4 140 6.6"
-              />
-            </svg>
-          </span>
+          <Turn>whom you ask</Turn>
           .
         </h1>
 

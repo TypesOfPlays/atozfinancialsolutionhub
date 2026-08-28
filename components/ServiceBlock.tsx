@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import SiteLink from "@/components/SiteLink";
 import s from "./ServiceBlock.module.css";
 import { ArrowRight } from "./Icons";
+import { TurnedLine } from "./Turn";
 import { asset, type Service } from "@/lib/site";
 
 /**
@@ -74,7 +75,7 @@ export default function ServiceBlock({
     <div className={s.body}>
       <div className={s.meta}>
         <span className={s.rule} />
-        <span className={s.numeral}>{service.chapter}</span>
+        <span className={s.numeral}>[{String(index + 1).padStart(2, "0")}]</span>
       </div>
 
       <div className={s.stagger}>
@@ -102,7 +103,9 @@ export default function ServiceBlock({
             )}
           </span>
         </h2>
-        <p className={s.hook}>{service.hook}</p>
+        <p className={s.hook}>
+          <TurnedLine text={service.hook} emphasis={service.emphasis} />
+        </p>
         <ul className={s.items}>
           {service.items.slice(0, 4).map((it) => (
             <li className={s.item} key={it.name}>

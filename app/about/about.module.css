@@ -62,18 +62,20 @@
   line-height: 1.7;
 }
 
+/* The About page's single turn: the didone italic, set as a quote rather
+   than shouted in caps. */
 .pull {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  font-size: clamp(1.5rem, 3.4vw, 2.5rem);
-  line-height: 1;
+  font-family: var(--font-display), "Didot", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.375rem, 2.8vw, 2.125rem);
+  line-height: 1.24;
   color: var(--ember);
   margin: clamp(2.5rem, 5vw, 3.5rem) 0;
   padding-left: clamp(1rem, 2vw, 1.75rem);
   border-left: 1px solid var(--ember);
-  max-width: 22ch;
+  max-width: 26ch;
 }
 
 /* -------------------------------------------------------------- values */
@@ -105,7 +107,7 @@
 }
 
 .valueName {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
   font-weight: 200;
   text-transform: uppercase;
   letter-spacing: -0.03em;

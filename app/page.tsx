@@ -5,6 +5,7 @@ import BootScreen from "@/components/BootScreen";
 import ChapterRail from "@/components/ChapterRail";
 import ServiceBlock from "@/components/ServiceBlock";
 import EnquiryForm from "@/components/EnquiryForm";
+import Turn from "@/components/Turn";
 import { WhatsApp, Phone, ArrowUpRight } from "@/components/Icons";
 import {
   brand,
@@ -60,7 +61,7 @@ export default function HomePage() {
                 </span>
                 <span className="linemask">
                   <span style={{ ["--d" as string]: "90ms" }}>
-                    one message
+                    <Turn>one message</Turn>
                   </span>
                 </span>
               </h2>

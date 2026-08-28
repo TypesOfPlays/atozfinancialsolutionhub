@@ -83,6 +83,8 @@ export interface Service {
   image: string;
   /** The one line that has to land on the home page. */
   hook: string;
+  /** The phrase inside `hook` set in jade italic and underscored. */
+  emphasis: string;
   /** The one-line answer to "what is this". */
   standfirst: string;
   body: string[];
@@ -98,6 +100,7 @@ export const services: Service[] = [
     title: "Investments",
     image: "service-investments",
     hook: "A goal you can name, and a monthly figure you can actually sustain.",
+    emphasis: "you can actually sustain",
     standfirst:
       "Mutual funds, SIPs and long-horizon planning built around a goal you can name — a degree, a wedding, a retirement — rather than around a product.",
     body: [
@@ -125,6 +128,7 @@ export const services: Service[] = [
     title: "Insurance",
     image: "service-insurance",
     hook: "Read for the exclusions before you sign, and answered on the day you claim.",
+    emphasis: "on the day you claim",
     standfirst:
       "Life, health, vehicle, property and transit cover placed as a POSP partner across leading insurers — with the claim, not the sale, treated as the real event.",
     body: [
@@ -152,6 +156,7 @@ export const services: Service[] = [
     title: "Tax & Loans",
     image: "service-tax",
     hook: "A return is a legal declaration. It is prepared by a lawyer here.",
+    emphasis: "prepared by a lawyer",
     standfirst:
       "ITR and GST filing, company returns and loan facilitation, handled by a practice led by a qualified lawyer as well as a tax consultant.",
     body: [

@@ -1,6 +1,7 @@
 import SiteLink from "@/components/SiteLink";
 import s from "./SiteFooter.module.css";
 import { Phone, Mail, Pin, WhatsApp } from "./Icons";
+import Turn from "./Turn";
 import {
   brand,
   person,

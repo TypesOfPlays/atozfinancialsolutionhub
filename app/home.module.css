@@ -43,8 +43,8 @@
 }
 
 .reasonTitle {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(1rem, 1.5vw, 1.1875rem);
   line-height: 1.2;
@@ -94,8 +94,8 @@
 
 /* The numeral is the sequence — it carries information the reader needs. */
 .stepNum {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   font-size: 0.6875rem;
   letter-spacing: 0.22em;
   color: var(--ember);
@@ -104,8 +104,8 @@
 }
 
 .stepTitle {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(1rem, 1.5vw, 1.1875rem);
   line-height: 1.2;
@@ -169,8 +169,8 @@
 }
 
 .detailValue {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   letter-spacing: 0.01em;
   overflow-wrap: anywhere;
@@ -199,8 +199,8 @@
 }
 
 .communityName {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   font-size: clamp(1rem, 1.6vw, 1.25rem);
   color: var(--text);

@@ -26,8 +26,8 @@
 }
 
 .q {
-  font-family: var(--font-display), sans-serif;
-  font-weight: 300;
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.005em;
   font-size: clamp(1rem, 1.7vw, 1.25rem);
